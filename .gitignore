@@ -1,0 +1,8 @@
+target/
+.deps/
+__pycache__/
+data/
+*.db
+*.mv.db
+*.trace.db
+.env

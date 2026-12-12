@@ -1,0 +1,33 @@
+CREATE TABLE IF NOT EXISTS departments (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY, code VARCHAR(40) NOT NULL UNIQUE,
+    name VARCHAR(120) NOT NULL, manager VARCHAR(120) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS salaries (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY, department_id BIGINT NOT NULL, employee VARCHAR(120) NOT NULL,
+    pay_month VARCHAR(7) NOT NULL, base_pay DECIMAL(12,2) NOT NULL,
+    bonus DECIMAL(12,2) NOT NULL, deduction DECIMAL(12,2) NOT NULL,
+    FOREIGN KEY (department_id) REFERENCES departments(id),
+    UNIQUE (department_id, employee, pay_month)
+);
+CREATE TABLE IF NOT EXISTS expenses (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY, department_id BIGINT NOT NULL, spent_on DATE NOT NULL,
+    category VARCHAR(120) NOT NULL, amount DECIMAL(12,2) NOT NULL, notes VARCHAR(500) NOT NULL,
+    FOREIGN KEY (department_id) REFERENCES departments(id)
+);
+CREATE TABLE IF NOT EXISTS assets (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY, code VARCHAR(40) NOT NULL UNIQUE, name VARCHAR(120) NOT NULL,
+    total INT NOT NULL, allocated INT NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS leave_requests (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY, department_id BIGINT NOT NULL, employee VARCHAR(120) NOT NULL,
+    start_on DATE NOT NULL, end_on DATE NOT NULL, reason VARCHAR(500) NOT NULL,
+    status VARCHAR(16) NOT NULL DEFAULT 'PENDING', opinion VARCHAR(500), decided_at TIMESTAMP NULL,
+    FOREIGN KEY (department_id) REFERENCES departments(id)
+);
+CREATE TABLE IF NOT EXISTS asset_requests (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY, department_id BIGINT NOT NULL, employee VARCHAR(120) NOT NULL,
+    asset_id BIGINT NOT NULL, quantity INT NOT NULL, reason VARCHAR(500) NOT NULL,
+    status VARCHAR(16) NOT NULL DEFAULT 'PENDING', opinion VARCHAR(500), decided_at TIMESTAMP NULL,
+    FOREIGN KEY (department_id) REFERENCES departments(id),
+    FOREIGN KEY (asset_id) REFERENCES assets(id)
+);
